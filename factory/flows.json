@@ -1,0 +1,48 @@
+{
+  "_comment": "BUILDER-OWNED. Steps the factory replays on the emulator. Each flow starts from a fresh launch. Step kinds: tap (visible text or content description), type (text into the focused field), back, wait_for (text must appear), shot (screenshot name, max 4 across all flows).",
+  "flows": [
+    {"name": "setup", "steps": [
+      {"wait_for": "Budget"},
+      {"tap": "Income"},
+      {"tap": "Monthly income"},
+      {"type": "2000"},
+      {"tap": "Save"},
+      {"wait_for": "2000"},
+      {"tap": "Add Category"},
+      {"tap": "Category name"},
+      {"type": "Food"},
+      {"tap": "Monthly limit"},
+      {"type": "400"},
+      {"tap": "Save"},
+      {"wait_for": "0 of 400"},
+      {"shot": "01-category"}
+    ]},
+    {"name": "spend", "steps": [
+      {"wait_for": "0 of 400"},
+      {"tap": "Add spend Food"},
+      {"tap": "Amount"},
+      {"type": "150"},
+      {"tap": "Save"},
+      {"wait_for": "150 of 400"},
+      {"wait_for": "1850"},
+      {"shot": "02-spent"},
+      {"tap": "Add spend Food"},
+      {"tap": "Amount"},
+      {"type": "300"},
+      {"tap": "Save"},
+      {"wait_for": "Over by 50"},
+      {"shot": "03-over"}
+    ]},
+    {"name": "duplicate", "steps": [
+      {"wait_for": "Over by 50"},
+      {"tap": "Add Category"},
+      {"tap": "Category name"},
+      {"type": "Food"},
+      {"tap": "Monthly limit"},
+      {"type": "100"},
+      {"tap": "Save"},
+      {"wait_for": "Name already used"},
+      {"shot": "04-duplicate"}
+    ]}
+  ]
+}
